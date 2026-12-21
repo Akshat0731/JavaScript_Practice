@@ -1,4 +1,4 @@
-let arr = [10,30,80,40,5,50,60,0,0,0,0,-1,-2,-3,-4,-5];
+let arr = [10,30,80,80,40,5,50,50,60,0,0,0,0,-1,-2,-3,-4,-5];
 let n = arr.length;
 function largestAndSmallest(arr){
     let large = 0;
@@ -267,5 +267,40 @@ function mostFreq(arr){
 // console.log(`most freq element is:${mostFreq(arr)}`);
 
 function firstRepeating(arr){
-    
+    let repeat = 0;
+    for(let i=0;i<n;i++){
+        let curr = arr[i];
+        let count = 0;
+        for(let j=0;j<n;j++){
+            if(curr===arr[j]){
+                count++;
+            }
+        }
+        if(count>1){
+            repeat = curr;
+            break;
+        }
+    }
+    return repeat;
 }
+// console.log(`first repeating element:${firstRepeating(arr)}`);
+
+function firstNonRepeat(arr){
+    let nonRepeat = 0;
+    for(let i=0;i<n;i++){
+        let curr = arr[i];
+        let count = 0;
+        for(let j=0;j<n;j++){
+            if(arr[j]===curr){
+                count++;
+            }
+        }
+        if(count===1){
+            nonRepeat = curr;
+            break;
+        }
+    }
+    return nonRepeat;
+}
+// console.log(`first non-repeating element:${firstNonRepeat(arr)}`);
+

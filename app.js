@@ -329,5 +329,224 @@ function arrToRight(arr){
     arr[0] = first;
 
 }
-arrToRight(arr);
-console.log(`moved one right shift to the array:${arr}`);
+// arrToRight(arr);
+// console.log(`moved one right shift to the array:${arr}`);
+
+function elementPresent(arr1,arr2){
+    let present = [];
+    for(let i =0;i<arr1.length;i++){
+        let curr = arr[i];
+        let isPres = true;
+        for(let j=0;j<arr2.length;j++){
+            if(curr===arr[j]){
+                isPres = false;
+                break;
+            }
+        }
+        if(isPres){
+            present.push(curr);
+        }
+    }
+    return present;
+}
+
+arr2 = [1,2,3,4,10,80,90,-1,-2,-3,-4,-5];
+// console.log(`element that are in 1st arrau but not in 2nd array:${arr,[1,2,3,4,10,80,90,-1,-2,-3,-4,-5]}`);
+
+function mergeArr(arr1,arr2){
+    let merged = [];
+    for(let i=0;i<arr1.length;i++){
+        let curr = arr1[i];
+        let present = false;
+        for(let j=0;j<merged.length;j++){
+            if(curr===merged[j]){
+                present = true;
+            }
+        }
+        if(!present){
+            merged.push(curr);
+        }
+    }
+
+    for(let i=0;i<arr2.length;i++){
+        let curr = arr2[i];
+        let present = false;
+        for(let j=0;j<merged.length;j++){
+            if(curr===merged[j]){
+                present = true;
+            }
+        }
+        if(!present){
+            merged.push(curr);
+        }
+    }
+    return merged;
+}
+// console.log(`After Merging:${mergeArr(arr,arr2)}`);
+
+function findMissing(arr){
+    let missing = [];
+    let max = arr[0];
+    let min = arr[0];
+    for(let i=0;i<n;i++){
+        if(arr[i] > max){
+            max = arr[i];
+        }
+        if(arr[i] < min){
+            min = arr[i];
+        }
+    }
+    for(let i=min;i<max;i++){
+        let curr = i;
+        let pre = false;
+        for(let j=0;j<n;j++){
+            if(curr===arr[j]){
+                pre = true;
+            }
+        }
+        if(!pre){
+            missing.push(curr);
+        }
+    }
+    return missing;
+}
+// console.log(`missing values are:${findMissing(arr)}`);
+
+function sortAsc(arr){
+    for(let i=0;i<n-1;i++){
+        for(let j=i+1;j<n;j++){
+            if(arr[i] > arr[j]){
+                let temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+        }
+    }
+}
+
+//for sort in desc just change the condition,initialization and updation of loop in reverse
+
+//union is already performed - mergeArr func
+//intersect also performed - commonEle func
+
+//STRING MANIPULATION HAVE SAME QUE SO NO NEED TO PERFORM AGAIN YOU CAN TRY BY YOURSELF OR CAN TELL ME DOUBT OR FORK...
+//----------------------------------------REMEMBER STRINGS ARE IMMUTABLE-------------------------------------
+//LEVEL-5 Numbers and mathematical logics
+
+function checkPrime(num){
+    let isPrime = true;
+    for(let i=2;i<=Math.sqrt(num);i++){
+        if(num%i===0){
+            isPrime = false;
+        }
+    }
+    return isPrime;
+}
+// console.log(`isprime or not:${checkPrime(12)}`);
+
+function allPrime1to100(){
+    for(let i =0;i<=100;i++){
+        if(checkPrime(i)){
+            console.log(i);
+        }
+    }
+}
+
+// allPrime1to100();
+
+function factorial(num){
+    let fact = 1;
+    for(let i=1;i<=num;i++){
+        fact *= i;
+    }
+    return fact;
+}
+// console.log(`factorial of ${5} is: ${factorial(5)}`);
+
+function fibbonacci(n){
+    if(n===1 || n===0){
+        return n;
+    }
+    return fibbonacci(n-1) + fibbonacci(n-2);
+}
+
+function series(n){
+    let ser = [];
+    for(let i=0;i<n;i++){
+        ser.push(fibbonacci(i));
+    }
+    return ser;
+}
+console.log(`fibb series for:${15} is:${series(15)}`);
+
+function isArmstrong(num) {
+  if (num < 0) return false;
+
+  // 1. Count total number of digits
+  let temp = num;
+  let digits = 0;
+  while (temp > 0) {
+    digits++;
+    temp = Math.floor(temp / 10);
+  }
+  if (num === 0) digits = 1; // Edge case for 0
+
+  // 2. Sum each digit raised to the power of 'digits'
+  temp = num;
+  let sum = 0;
+  while (temp > 0) {
+    let lastDigit = temp % 10;
+    sum += lastDigit ** digits; // Or Math.pow(lastDigit, digits)
+    temp = Math.floor(temp / 10);
+  }
+
+  return sum === num;
+}
+
+console.log(isArmstrong(153));  // true
+console.log(isArmstrong(9474)); // true
+console.log(isArmstrong(123));  // false
+
+function topStudent(students) {
+  if (students.length === 0) return null;
+
+  let highest = students[0]; // Assume the first student has the highest marks
+
+  for (let i = 1; i < students.length; i++) {
+    if (students[i].marks > highest.marks) {
+      highest = students[i];
+    }
+  }
+
+  return highest;
+}
+
+// Example:
+let students = [
+  { name: "Aarav", dept: "CS", marks: 82 },
+  { name: "Diya", dept: "IT", marks: 95 },
+  { name: "Rohan", dept: "CS", marks: 88 }
+];
+
+console.log(topStudent(students)); // Output: { name: "Diya", dept: "IT", marks: 95 }
+
+function flattenOneLevel(arr) {
+  let result = [];
+
+  for (let i = 0; i < arr.length; i++) {
+    if (Array.isArray(arr[i])) {
+      // Loop through the inner array and push each element
+      for (let j = 0; j < arr[i].length; j++) {
+        result.push(arr[i][j]);
+      }
+    } else {
+      result.push(arr[i]);
+    }
+  }
+
+  return result;
+}
+
+// Example:
+let nested = [1, [2, 3], 4, [5, 6, 7], 8];
+console.log(flattenOneLevel(nested)); // Output: [1, 2, 3, 4, 5, 6, 7, 8]

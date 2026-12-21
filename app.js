@@ -304,3 +304,30 @@ function firstNonRepeat(arr){
 }
 // console.log(`first non-repeating element:${firstNonRepeat(arr)}`);
 
+function zeroToEnd(arr){
+    let newArr = [n];
+    let j = 0;
+    for(let i=0;i<n;i++){
+        if(arr[i]!==0){
+            newArr[j] = arr[i];
+            j++;
+        }
+    }
+    while(j<n){
+        newArr[j] = 0;
+        j++;
+    }
+    return newArr;
+}
+// console.log(`after moving zeros at end:${zeroToEnd(arr)}`);
+
+function arrToRight(arr){
+    let first = arr[n-1];
+    for(let i=n-1;i>0;i--){
+        arr[i] = arr[i-1];
+    }
+    arr[0] = first;
+
+}
+arrToRight(arr);
+console.log(`moved one right shift to the array:${arr}`);

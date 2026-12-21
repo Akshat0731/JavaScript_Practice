@@ -1,0 +1,143 @@
+let arr = [10,30,80,40,5,50,60,0,0,0,0,-1,-2,-3,-4,-5];
+let n = arr.length;
+function largestAndSmallest(arr){
+    let large = 0;
+    let small = arr[0];
+    for(let i=0;i<n;i++){
+        if(arr[i] > large){
+            large = arr[i];
+        }
+        if(arr[i] < small){
+            small = arr[i];
+        }
+    }
+    return [large,small];
+}
+
+// let answer = largestAndSmallest(arr);
+// console.log(`largest ele:${answer[0]},smallest ele:${answer[1]}`);
+
+function sumAndAvg(arr){
+    let sum = 0;
+    for(let i=0;i<n;i++){
+        sum += arr[i];
+    }
+    let avg = sum/n;
+    return [sum,avg];
+}
+
+// let answer = sumAndAvg(arr);
+// console.log(`Sum:${answer[0]}\nAverage:${answer[1]}`);
+
+function seprateOddEven(arr){
+    let odd = [];
+    let even = [];
+    for(let i=0;i<n;i++){
+        if(arr[i]%2 === 0){
+            even.push(arr[i]);
+        }else{
+            odd.push(arr[i]);
+        }
+    }
+    return [odd,even];
+}
+// let answer = seprateOddEven(arr);
+// console.log(`Odd elements:${answer[0]}\nEven elements:${answer[1]}`);
+
+function countEle(arr){
+    let pos = 0;
+    let neg = 0;
+    let zero = 0;
+    for(let i=0;i<n;i++){
+        if(arr[i] > 0){
+            pos+=1;
+        }else if(arr[i] < 0){
+            neg+=1;
+        }else{
+            zero+=1;
+        }
+    }
+    return [neg,zero,pos];
+}
+
+// let answer = countEle(arr);
+// console.log(`No of. Negative Elements:${answer[0]}\nNo of. Zero Elements:${answer[1]}\nNo of. Positive Element:${answer[2]}`);
+
+function reverseArr(arr){
+    let newArr = [];
+    for(let i=n-1;i>=0;i--){
+        newArr.push(arr[i]);
+    }
+    return newArr;
+}
+// console.log(`reversed array:${reverseArr(arr)}`);
+
+function secondLargest(arr){
+    let first = 0;
+    let second = 0;
+    for(let i =0;i<n;i++){
+        if(first < arr[i]){
+            first = arr[i];
+        }
+    }
+    for(let i=0;i<n;i++){
+        if(second < arr[i] && first > arr[i]){
+            second = arr[i];
+        }
+    }
+    return second;
+}
+// console.log(`second largest element:${secondLargest(arr)}`);
+
+function secondSmallest(arr){
+    let first = arr[0];
+    let second = arr[0];
+    for(let i=0;i<n;i++){
+        if(arr[i] < first){
+            first = arr[i];
+        }
+    }
+    for(let i=0;i<n;i++){
+        if(arr[i] < second && arr[i] > first){
+            second = arr[i];
+        }
+    }
+    return second;
+}
+// console.log(`second smallest element:${secondSmallest(arr)}`);
+
+function counting(arr){
+    let count = 0;
+    let num = Number(prompt("enter a number:"));
+    for(let i=0;i<n;i++){
+        if(arr[i] === num){
+            count++;
+        }
+    }
+    return count;
+}
+// console.log(`the number of times given number appears is:${counting(arr)}`);
+
+function commonEle(arr1,arr2){
+    let newArr = [];
+    for(let i=0;i<arr1.length;i++){
+        let curr = arr1[i];
+        let isSit = false;
+        for(let j=0;j<newArr.length;j++){
+            if(curr === newArr[j]){
+                isSit = true;
+            }
+        }
+        if(!isSit){
+            for(let j=0;j<arr2.length;j++){
+                if(curr === arr2[j]){
+                    newArr.push(curr);
+                    break;
+                }
+            }
+        }
+    }
+    return newArr;
+}
+
+// console.log(`common elements:${commonEle(arr,[10,20,30,40,50,60,70,80,0,-1])}`);
